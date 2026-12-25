@@ -10,3 +10,18 @@ ENV/
 build/
 dist/
 *.egg-info/
+
+# Secrets
+.env
+
+# Data (never in git)
+data/
+*.tif
+*.laz
+*.las
+
+# Python / notebooks / node / macOS
+*.pyc
+.ipynb_checkpoints/
+node_modules/
+.DS_Store
