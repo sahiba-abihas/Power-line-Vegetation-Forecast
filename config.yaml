@@ -1,0 +1,8 @@
+place: "Allegheny County, Pennsylvania, USA"
+crs_metric: "EPSG:32617"
+segment_length_m: 100
+corridor_buffer_m: 10
+horizon_months_cap: 120
+assumptions:            # PLACEHOLDERS: replace with sourced numbers
+  transmission: {wire_low_point_m: 12.0, clearance_m: 4.5}
+  distribution: {wire_low_point_m: 8.0,  clearance_m: 3.0}
