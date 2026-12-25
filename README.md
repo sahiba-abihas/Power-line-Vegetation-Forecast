@@ -15,7 +15,9 @@ earthengine authenticate              # opens a browser sign-in
 
 ## Pipeline stages
 
-Run stages from the repo root. Settings are in `config.yaml`.
+Run stages from the repo root, in order. Settings are in `config.yaml`. A stage skips its work if its output already exists; add `--force` to redo it. If you redo stage 1, redo stage 2 as well.
 
-1. **County boundary** (`pipeline/s01_boundary.py`, planned): gets the Allegheny County outline that later stages clip to.
-2. **Power lines to segments** (`pipeline/s02_lines_segments.py`, planned): downloads power lines from OpenStreetMap, cuts them into segments of about 100 m with stable ids, and builds a 10 m corridor around each.
+1. **County boundary** (`python -m pipeline.s01_boundary`): saves the Allegheny County outline that later stages clip to, in `data/interim/boundary.gpkg`.
+2. **Power lines to segments** (`python -m pipeline.s02_lines_segments`): downloads power lines from OpenStreetMap and cuts them into segments of about 100 m (`data/interim/segments.gpkg`), with a corridor reaching 10 m either side of each (`data/interim/corridors.gpkg`).
+
+After stage 2, check the output with `pytest -q`.
