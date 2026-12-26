@@ -1,0 +1,20 @@
+name: powerline-veg
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - geopandas
+  - osmnx
+  - rasterio
+  - rasterstats
+  - pdal
+  - python-pdal
+  - scikit-learn
+  - shap
+  - earthengine-api
+  - geemap
+  - fastapi
+  - uvicorn
+  - pyyaml
+  - python-dotenv
+  - pytest
+  - jupyterlab
