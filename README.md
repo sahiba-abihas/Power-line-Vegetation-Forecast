@@ -21,3 +21,13 @@ Run stages from the repo root, in order. Settings are in `config.yaml`. A stage 
 2. **Power lines to segments** (`python -m pipeline.s02_lines_segments`): downloads power lines from OpenStreetMap and cuts them into segments of about 100 m (`data/interim/segments.gpkg`), with a corridor reaching 10 m either side of each (`data/interim/corridors.gpkg`).
 
 After stage 2, check the output with `pytest -q`.
+
+### Tree species
+
+`python -m pipeline.tree_species` (after stages 1 and 2) downloads about 70 MB of tree data and saves to `data/processed/`:
+
+- `allegheny_tree_species.txt`: species in the county, plus the City of Pittsburgh's own tree counts
+- `tree_density_vs_wires.png`: power lines beside a map of tree density with the lines on top
+- `species_density_vs_wires.png`: the same overlay for the six most common species
+
+Density is modeled live tree biomass in tons per acre, not a count of trees. The 30 m maps are too coarse to show whether a tree is close to a wire.
